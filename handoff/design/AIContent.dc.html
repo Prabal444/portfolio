@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study — AI content scraper and writer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/prabal-gupta/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--terracotta-600)}a:hover{color:var(--terracotta-500)}
+h1,h2,h3,p,ul{margin:0}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 100%; background: var(--surface-100); color: var(--ink-100); font-family: var(--font-sans); font-size: 17px; line-height: 1.65">
+
+<nav aria-label="Main" style="border-bottom: 1px solid var(--border-100)">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+    <a href="Main.dc.html" style="font: 500 20px/1 var(--font-serif); color: var(--ink-100); text-decoration: none">Prabal Gupta</a>
+    <a href="Main.dc.html#work" style="display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/1.2 var(--font-sans); color: var(--terracotta-600); text-decoration: none">← All case studies</a>
+  </div>
+</nav>
+
+<header style="max-width: 1100px; margin: 0 auto; padding: 80px 24px 48px; display: flex; flex-direction: column; gap: 20px">
+  <span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta-600)">Case study · CollegeDekho · AI</span>
+  <h1 style="font: 500 52px/1.08 var(--font-serif); letter-spacing: -0.02em; max-width: 900px">An AI content engine: a scraper that keeps pages fresh, and writers that work 3× faster</h1>
+  <p style="font-size: 20px; line-height: 1.55; color: var(--ink-200); max-width: 720px">Two AI systems for one content operation: one protects organic traffic when new data drops, the other triples what the writing team ships.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; margin-top: 8px; font-size: 15px">
+    <div><span style="display: block; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">Role</span>Product Manager, Traffic &amp; Growth</div>
+    <div><span style="display: block; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">Team</span>4-person engineering/data-ops team · 3 writers</div>
+    <div><span style="display: block; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">Stack</span>Gemini 2.0 Flash · SERP API · Python · Claude skills</div>
+  </div>
+</header>
+
+<!-- Lead visual: two results -->
+<section style="max-width: 1100px; margin: 0 auto; padding: 0 24px">
+  <div style="display: flex; flex-wrap: wrap; gap: 32px; padding: 32px; background: var(--surface-raised); border: 1px solid var(--border-100); border-radius: 12px; box-shadow: var(--shadow-card)">
+    <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">Scraper · cutoff-page traffic decline</span>
+      <svg viewBox="0 0 420 220" style="width: 100%; height: auto" role="img" aria-label="Cutoff-page traffic decline: 50% before, 15% after. Per 1,000 visits, 500 kept before and 850 kept after">
+        <title>Traffic decline: −50% before, −15% after</title>
+        <line x1="0" y1="190" x2="420" y2="190" style="stroke: var(--border-100)"/>
+        <rect x="70" y="30" width="100" height="160" rx="4" style="fill: var(--chart-before)"/>
+        <rect x="250" y="142" width="100" height="48" rx="4" style="fill: var(--chart-after)"/>
+        <text x="120" y="22" text-anchor="middle" style="font: 600 15px var(--font-sans); fill: var(--ink-100)">−50%</text>
+        <text x="300" y="134" text-anchor="middle" style="font: 600 15px var(--font-sans); fill: var(--ink-100)">−15%</text>
+        <text x="120" y="212" text-anchor="middle" style="font: 400 13px var(--font-sans); fill: var(--ink-200)">Before</text>
+        <text x="300" y="212" text-anchor="middle" style="font: 400 13px var(--font-sans); fill: var(--ink-200)">After</text>
+      </svg>
+    </div>
+    <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px; padding-left: 32px; border-left: 1px solid var(--border-100)">
+      <span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">Writer · articles per writer per day</span>
+      <svg viewBox="0 0 420 220" style="width: 100%; height: auto" role="img" aria-label="Articles per writer per day: 1 before, 3 after">
+        <title>Articles per writer per day: 1 before, 3 after</title>
+        <line x1="0" y1="190" x2="420" y2="190" style="stroke: var(--border-100)"/>
+        <rect x="70" y="137" width="100" height="53" rx="4" style="fill: var(--chart-before)"/>
+        <rect x="250" y="30" width="100" height="160" rx="4" style="fill: var(--chart-after)"/>
+        <text x="120" y="129" text-anchor="middle" style="font: 600 15px var(--font-sans); fill: var(--ink-100)">1 / day</text>
+        <text x="300" y="22" text-anchor="middle" style="font: 600 15px var(--font-sans); fill: var(--ink-100)">3 / day</text>
+        <text x="120" y="212" text-anchor="middle" style="font: 400 13px var(--font-sans); fill: var(--ink-200)">Before</text>
+        <text x="300" y="212" text-anchor="middle" style="font: 400 13px var(--font-sans); fill: var(--ink-200)">After</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Stages -->
+<section style="max-width: 1100px; margin: 0 auto; padding: 80px 24px 96px">
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--border-100)">
+    <div style="flex: 1 1 200px"><span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">01 · Problem</span></div>
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="font: 500 32px/1.2 var(--font-serif); letter-spacing: -0.01em">Stale pages lost traffic, and writers couldn't keep up</h2>
+      <p><strong>Scraper:</strong> cutoff pages, among the best-converting pages, lost 50% of their traffic when new data came out and the pages went stale.</p>
+      <p><strong>Writer:</strong> [ADD: what limited content output before the pipeline]</p>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--border-100)">
+    <div style="flex: 1 1 200px"><span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">02 · Analysis</span></div>
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="font: 500 32px/1.2 var(--font-serif); letter-spacing: -0.01em">What I found</h2>
+      <p>[ADD: what you found when you dug into the stale pages and the writing workflow]</p>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--border-100)">
+    <div style="flex: 1 1 200px"><span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">03 · Solution</span></div>
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+      <h2 style="font: 500 32px/1.2 var(--font-serif); letter-spacing: -0.01em">Two systems, one pipeline</h2>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta-600)">Part 1 · The scraper</span>
+        <p>I ran sprint planning, the backlog and user stories for a 4-person engineering/data-ops team, prioritising by business value, to build an AI scraper-to-CMS engine on Gemini 2.0 Flash and the SERP API.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font: 600 14px/1.3 var(--font-sans)" role="img" aria-label="Scraper flow: new data released, AI scraper, CMS update, 5,000+ pages fresh within 3 hours">
+          <span style="padding: 12px 16px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border-200)">New data released</span>
+          <span aria-hidden="true" style="color: var(--terracotta-500)">→</span>
+          <span style="padding: 12px 16px; border-radius: 8px; background: var(--terracotta-600); color: var(--on-accent)">AI scraper (Gemini, SERP API)</span>
+          <span aria-hidden="true" style="color: var(--terracotta-500)">→</span>
+          <span style="padding: 12px 16px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border-200)">CMS update</span>
+          <span aria-hidden="true" style="color: var(--terracotta-500)">→</span>
+          <span style="padding: 12px 16px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border-200)">5,000+ pages fresh in 3 hours</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta-600)">Part 2 · The writer</span>
+        <p>I built a suite of custom Claude skills and chained them into a content pipeline for a 3-person writing team, with a writer reviewing every draft.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font: 600 14px/1.3 var(--font-sans)" role="img" aria-label="Writer flow: keyword fan-out, web research, SEO article and college-page writers, writer review">
+          <span style="padding: 12px 16px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border-200)">Keyword fan-out</span>
+          <span aria-hidden="true" style="color: var(--terracotta-500)">→</span>
+          <span style="padding: 12px 16px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border-200)">Web research</span>
+          <span aria-hidden="true" style="color: var(--terracotta-500)">→</span>
+          <span style="padding: 12px 16px; border-radius: 8px; background: var(--terracotta-600); color: var(--on-accent)">SEO article &amp; college-page writers</span>
+          <span aria-hidden="true" style="color: var(--terracotta-500)">→</span>
+          <span style="padding: 12px 16px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border-200)">Writer review</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--border-100); border-bottom: 1px solid var(--border-100)">
+    <div style="flex: 1 1 200px"><span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta-600)">04 · Outcome</span></div>
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <h2 style="font: 500 32px/1.2 var(--font-serif); letter-spacing: -0.01em">Protected traffic and cheaper content</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div style="flex: 1 1 200px; padding: 20px; background: var(--surface-raised); border: 1px solid var(--border-100); border-radius: 12px"><span style="display: block; font: 600 36px/1 var(--font-serif); color: var(--terracotta-500)">50 → 15%</span><span style="font-size: 15px; color: var(--ink-200)">traffic decline on cutoff pages, keeping ~350 more visits per 1,000</span></div>
+        <div style="flex: 1 1 200px; padding: 20px; background: var(--surface-raised); border: 1px solid var(--border-100); border-radius: 12px"><span style="display: block; font: 600 36px/1 var(--font-serif); color: var(--terracotta-500)">5,000+</span><span style="font-size: 15px; color: var(--ink-200)">pages refreshed within 3 hours of new data</span></div>
+        <div style="flex: 1 1 200px; padding: 20px; background: var(--surface-raised); border: 1px solid var(--border-100); border-radius: 12px"><span style="display: block; font: 600 36px/1 var(--font-serif); color: var(--terracotta-500)">3×</span><span style="font-size: 15px; color: var(--ink-200)">writer output, so each article costs about a third as much</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 48px">
+    <a href="Main.dc.html#work" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 12px 24px; border-radius: 8px; border: 1px solid var(--border-200); color: var(--ink-100); font: 600 15px/1.2 var(--font-sans); text-decoration: none">← All case studies</a>
+    <a href="CaseStudy.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 12px 24px; border-radius: 8px; background: var(--terracotta-600); color: var(--on-accent); font: 600 15px/1.2 var(--font-sans); text-decoration: none">Next: Voice-bot lead qualification →</a>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid var(--border-100)">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-200)">
+    <span>© 2026 Prabal Gupta</span><span>Designed &amp; built with Claude</span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

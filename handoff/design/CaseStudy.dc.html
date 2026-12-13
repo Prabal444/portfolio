@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case study — Automating lead qualification with a voice bot</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/prabal-gupta/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--terracotta-600)}a:hover{color:var(--terracotta-500)}
+h1,h2,h3,p,ul{margin:0}
+</style>
+</helmet>
+<div data-theme="{{theme}}" style="width: 100%; background: var(--surface-100); color: var(--ink-100); font-family: var(--font-sans); font-size: 17px; line-height: 1.65">
+
+<nav aria-label="Main" style="border-bottom: 1px solid var(--border-100)">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+    <a href="Main.dc.html" style="font: 500 20px/1 var(--font-serif); color: var(--ink-100); text-decoration: none">Prabal Gupta</a>
+    <a href="Main.dc.html#work" style="display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/1.2 var(--font-sans); color: var(--terracotta-600); text-decoration: none">← All case studies</a>
+  </div>
+</nav>
+
+<header style="max-width: 1100px; margin: 0 auto; padding: 80px 24px 48px; display: flex; flex-direction: column; gap: 20px">
+  <span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta-600)">Case study · CollegeDekho · AI</span>
+  <h1 style="font: 500 52px/1.08 var(--font-serif); letter-spacing: -0.02em; max-width: 860px">Automating lead qualification with a voice bot</h1>
+  <p style="font-size: 20px; line-height: 1.55; color: var(--ink-200); max-width: 720px">How a voice bot with WhatsApp follow-up replaced a 30-person manual counselling function, and what the evaluation found along the way.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; margin-top: 8px; font-size: 15px">
+    <div><span style="display: block; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">Role</span>Product Manager, Traffic &amp; Growth</div>
+    <div><span style="display: block; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">Owned</span>Agent script, integration stories, evaluation</div>
+    <div><span style="display: block; font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">Tools</span>Voice bot · WhatsApp · Whisper · Ollama</div>
+  </div>
+</header>
+
+<!-- Lead visual: results -->
+<section style="max-width: 1100px; margin: 0 auto; padding: 0 24px">
+  <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 32px; background: var(--surface-raised); border: 1px solid var(--border-100); border-radius: 12px; box-shadow: var(--shadow-card)">
+    <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">Lead funnel after launch</span>
+      <svg viewBox="0 0 600 150" style="width: 100%; height: auto" role="img" aria-label="Lead funnel: all leads 100%, 78% qualified, 32% converted to shortlisted-college leads">
+        <title>All leads 100% → 78% qualified → 32% shortlisted</title>
+        <rect x="0" y="6" width="600" height="38" rx="6" style="fill: var(--chart-before)"/>
+        <rect x="0" y="56" width="468" height="38" rx="6" style="fill: var(--chart-after)"/>
+        <rect x="0" y="106" width="192" height="38" rx="6" style="fill: var(--chart-after); opacity: 0.7"/>
+        <text x="14" y="31" style="font: 600 14px var(--font-sans); fill: var(--surface-100)">All leads · 100%</text>
+        <text x="14" y="81" style="font: 600 14px var(--font-sans); fill: var(--on-accent)">Qualified · 78%</text>
+        <text x="204" y="131" style="font: 600 14px var(--font-sans); fill: var(--ink-100)">Shortlisted-college leads · 32%</text>
+      </svg>
+    </div>
+    <div style="flex: 1 1 260px; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding-left: 24px; border-left: 1px solid var(--border-100)">
+      <div><span style="display: block; font: 600 48px/1 var(--font-serif); color: var(--terracotta-500)">78%</span><span style="font-size: 15px; color: var(--ink-200)">of leads qualified</span></div>
+      <div><span style="display: block; font: 600 48px/1 var(--font-serif); color: var(--terracotta-500)">30</span><span style="font-size: 15px; color: var(--ink-200)">person manual function automated</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Stages -->
+<section style="max-width: 1100px; margin: 0 auto; padding: 80px 24px 96px; display: flex; flex-direction: column; gap: 0">
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--border-100)">
+    <div style="flex: 1 1 200px"><span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">01 · Problem</span></div>
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="font: 500 32px/1.2 var(--font-serif); letter-spacing: -0.01em">Qualification depended on 30 people on the phone</h2>
+      <p>Lead qualification depended on a 30-person manual counselling function.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--border-100)">
+    <div style="flex: 1 1 200px"><span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">02 · Analysis</span></div>
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="font: 500 32px/1.2 var(--font-serif); letter-spacing: -0.01em">I ran the bot's evaluation myself</h2>
+      <p>I analysed funnel drop-off, then evaluated the bot call by call:</p>
+      <ul style="padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px">
+        <li>Wrote conditional scripts and reviewed calls manually for off-script questions, pauses and latency.</li>
+        <li>Transcribed sampled calls with Whisper and had a local LLM (Ollama) check them against what the bot captured.</li>
+        <li>Tested cheerful phrasing on similar leads.</li>
+        <li>Cut results by stream, region, CTA intent and English-agent fit for South Indian leads.</li>
+      </ul>
+      <div style="padding: 20px 24px; background: var(--surface-200); border-radius: 12px; font: 400 20px/1.5 var(--font-serif)">Key finding: students were asking the bot maths questions.</div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--border-100)">
+    <div style="flex: 1 1 200px"><span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-200)">03 · Solution</span></div>
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <h2 style="font: 500 32px/1.2 var(--font-serif); letter-spacing: -0.01em">A scripted bot with a guardrail and a WhatsApp follow-up</h2>
+      <p>I owned the full agent script and wrote the integration stories, then added an off-topic guardrail and a WhatsApp follow-up.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font: 600 14px/1.3 var(--font-sans)" role="img" aria-label="Flow: bot call, off-topic guardrail, qualification, WhatsApp follow-up">
+        <span style="padding: 12px 16px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border-200)">Bot call</span>
+        <span aria-hidden="true" style="color: var(--terracotta-500)">→</span>
+        <span style="padding: 12px 16px; border-radius: 8px; background: var(--terracotta-600); color: var(--on-accent)">Off-topic guardrail</span>
+        <span aria-hidden="true" style="color: var(--terracotta-500)">→</span>
+        <span style="padding: 12px 16px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border-200)">Qualification</span>
+        <span aria-hidden="true" style="color: var(--terracotta-500)">→</span>
+        <span style="padding: 12px 16px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border-200)">WhatsApp follow-up</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; padding: 40px 0; border-top: 1px solid var(--border-100); border-bottom: 1px solid var(--border-100)">
+    <div style="flex: 1 1 200px"><span style="font: 600 13px/1.4 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta-600)">04 · Outcome</span></div>
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <h2 style="font: 500 32px/1.2 var(--font-serif); letter-spacing: -0.01em">Leaner qualification, and a smaller calling bill</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <div style="flex: 1 1 160px; padding: 20px; background: var(--surface-raised); border: 1px solid var(--border-100); border-radius: 12px"><span style="display: block; font: 600 36px/1 var(--font-serif); color: var(--terracotta-500)">78%</span><span style="font-size: 15px; color: var(--ink-200)">of leads qualified</span></div>
+        <div style="flex: 1 1 160px; padding: 20px; background: var(--surface-raised); border: 1px solid var(--border-100); border-radius: 12px"><span style="display: block; font: 600 36px/1 var(--font-serif); color: var(--terracotta-500)">32%</span><span style="font-size: 15px; color: var(--ink-200)">converted to shortlisted-college leads</span></div>
+        <div style="flex: 1 1 160px; padding: 20px; background: var(--surface-raised); border: 1px solid var(--border-100); border-radius: 12px"><span style="display: block; font: 600 36px/1 var(--font-serif); color: var(--terracotta-500)">30</span><span style="font-size: 15px; color: var(--ink-200)">person manual function automated</span></div>
+      </div>
+      <p>The off-topic guardrail eliminated long calls and cut the calling bill.</p>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 48px">
+    <a href="Main.dc.html#work" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 12px 24px; border-radius: 8px; border: 1px solid var(--border-200); color: var(--ink-100); font: 600 15px/1.2 var(--font-sans); text-decoration: none">← All case studies</a>
+    <a href="StudyAbroad.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 12px 24px; border-radius: 8px; background: var(--terracotta-600); color: var(--on-accent); font: 600 15px/1.2 var(--font-sans); text-decoration: none">Next: Study Abroad app →</a>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid var(--border-100)">
+  <div style="max-width: 1100px; margin: 0 auto; padding: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-200)">
+    <span>© 2026 Prabal Gupta</span><span>Designed &amp; built with Claude</span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>
