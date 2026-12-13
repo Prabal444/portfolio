@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study — AI content scraper &amp; writer · Prabal Gupta</title>
+<meta name="description" content="Two AI systems for one content operation: one protects organic traffic when new data drops, the other triples what the writing team ships.">
+<link rel="canonical" href="https://prabal444.github.io/portfolio/case-studies/ai-content.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Prabal Gupta">
+<meta property="og:title" content="An AI content engine: a scraper that keeps pages fresh, and writers that work 3× faster">
+<meta property="og:description" content="Two AI systems for one content operation: one protects organic traffic when new data drops, the other triples what the writing team ships.">
+<meta property="og:url" content="https://prabal444.github.io/portfolio/case-studies/ai-content.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="An AI content engine: a scraper that keeps pages fresh, and writers that work 3× faster">
+<meta name="twitter:description" content="Two AI systems for one content operation: one protects organic traffic when new data drops, the other triples what the writing team ships.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/site.js" defer></script>
+<!-- Google Analytics 4: replace G-XXXXXXXXXX with your Measurement ID and uncomment.
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+-->
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav site-nav--static">
+  <nav aria-label="Main" class="wrap nav-inner">
+    <a class="nav-name" href="../index.html">Prabal Gupta</a>
+    <a class="nav-back" href="../index.html#work">← All case studies</a>
+    <button type="button" class="icon-btn theme-btn" aria-label="Switch light or dark theme">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+<header class="wrap case-hero">
+  <span class="pf-label accent">Case study · CollegeDekho · AI</span>
+  <h1 class="case-title case-title--wide">An AI content engine: a scraper that keeps pages fresh, and writers that work 3× faster</h1>
+  <p class="lead">Two AI systems for one content operation: one protects organic traffic when new data drops, the other triples what the writing team ships.</p>
+  <dl class="meta">
+    <div><dt class="pf-label">Role</dt><dd>Product Manager, Traffic &amp; Growth</dd></div>
+    <div><dt class="pf-label">Team</dt><dd>4-person engineering/data-ops team · 3 writers</dd></div>
+    <div><dt class="pf-label">Stack</dt><dd>Gemini 2.0 Flash · SERP API · Python · Claude skills</dd></div>
+  </dl>
+</header>
+
+<section class="wrap" aria-label="Results">
+  <div class="visual">
+    <div class="visual__col">
+      <span class="pf-label">Scraper · cutoff-page traffic decline</span>
+      <svg viewBox="0 0 420 220" role="img" aria-label="Cutoff-page traffic decline: 50% before, 15% after. Per 1,000 visits, 500 kept before and 850 kept after">
+        <title>Traffic decline: −50% before, −15% after</title>
+        <line x1="0" y1="190" x2="420" y2="190" class="c-axis"/>
+        <rect x="70" y="30" width="100" height="160" rx="4" class="c-before"/>
+        <rect x="250" y="142" width="100" height="48" rx="4" class="c-after"/>
+        <text x="120" y="22" text-anchor="middle" class="t-15">−50%</text>
+        <text x="300" y="134" text-anchor="middle" class="t-15">−15%</text>
+        <text x="120" y="212" text-anchor="middle" class="t-axis">Before</text>
+        <text x="300" y="212" text-anchor="middle" class="t-axis">After</text>
+      </svg>
+    </div>
+    <div class="visual__col visual__col--divided">
+      <span class="pf-label">Writer · articles per writer per day</span>
+      <svg viewBox="0 0 420 220" role="img" aria-label="Articles per writer per day: 1 before, 3 after">
+        <title>Articles per writer per day: 1 before, 3 after</title>
+        <line x1="0" y1="190" x2="420" y2="190" class="c-axis"/>
+        <rect x="70" y="137" width="100" height="53" rx="4" class="c-before"/>
+        <rect x="250" y="30" width="100" height="160" rx="4" class="c-after"/>
+        <text x="120" y="129" text-anchor="middle" class="t-15">1 / day</text>
+        <text x="300" y="22" text-anchor="middle" class="t-15">3 / day</text>
+        <text x="120" y="212" text-anchor="middle" class="t-axis">Before</text>
+        <text x="300" y="212" text-anchor="middle" class="t-axis">After</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="wrap stages" aria-label="Case study">
+  <div class="stage">
+    <div class="stage__label"><span class="pf-label">01 · Problem</span></div>
+    <div class="stage__body">
+      <h2 class="h2">Stale pages lost traffic, and writers couldn't keep up</h2>
+      <p><strong>Scraper:</strong> cutoff pages, among the best-converting pages, lost 50% of their traffic when new data came out and the pages went stale.</p>
+      <p><strong>Writer:</strong> [ADD: what limited content output before the pipeline]</p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage__label"><span class="pf-label">02 · Analysis</span></div>
+    <div class="stage__body">
+      <h2 class="h2">What I found</h2>
+      <p>[ADD: what you found when you dug into the stale pages and the writing workflow]</p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage__label"><span class="pf-label">03 · Solution</span></div>
+    <div class="stage__body stage__body--looser">
+      <h2 class="h2">Two systems, one pipeline</h2>
+
+      <div class="part">
+        <span class="pf-label accent">Part 1 · The scraper</span>
+        <p>I ran sprint planning, the backlog and user stories for a 4-person engineering/data-ops team, prioritising by business value, to build an AI scraper-to-CMS engine on Gemini 2.0 Flash and the SERP API.</p>
+        <div class="flow" role="img" aria-label="Scraper flow: new data released, AI scraper, CMS update, 5,000+ pages fresh within 3 hours">
+          <span class="flow__step">New data released</span>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <span class="flow__step flow__step--key">AI scraper (Gemini, SERP API)</span>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <span class="flow__step">CMS update</span>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <span class="flow__step">5,000+ pages fresh in 3 hours</span>
+        </div>
+      </div>
+
+      <div class="part">
+        <span class="pf-label accent">Part 2 · The writer</span>
+        <p>I built a suite of custom Claude skills and chained them into a content pipeline for a 3-person writing team, with a writer reviewing every draft.</p>
+        <div class="flow" role="img" aria-label="Writer flow: keyword fan-out, web research, SEO article and college-page writers, writer review">
+          <span class="flow__step">Keyword fan-out</span>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <span class="flow__step">Web research</span>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <span class="flow__step flow__step--key">SEO article &amp; college-page writers</span>
+          <span class="flow__arrow" aria-hidden="true">→</span>
+          <span class="flow__step">Writer review</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="stage__label"><span class="pf-label accent">04 · Outcome</span></div>
+    <div class="stage__body stage__body--loose">
+      <h2 class="h2">Protected traffic and cheaper content</h2>
+      <div class="tiles tiles--200">
+        <div class="tile"><span class="tile__num">50 → 15%</span>traffic decline on cutoff pages, keeping ~350 more visits per 1,000</div>
+        <div class="tile"><span class="tile__num">5,000+</span>pages refreshed within 3 hours of new data</div>
+        <div class="tile"><span class="tile__num">3×</span>writer output, so each article costs about a third as much</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="next-nav" aria-label="Case studies">
+    <a class="pf-btn pf-btn--secondary" href="../index.html#work">← All case studies</a>
+    <a class="pf-btn pf-btn--primary" href="./voice-bot.html">Next: Voice-bot lead qualification →</a>
+  </nav>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner"><span>© 2026 Prabal Gupta</span><span>Designed &amp; built with Claude</span></div>
+</footer>
+</body>
+</html>
