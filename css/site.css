@@ -39,7 +39,7 @@ img { max-width: 100%; display: block; }
 .site-nav { position: sticky; top: 0; z-index: 10; background: var(--surface-100); border-bottom: 1px solid var(--border-100); }
 .site-nav--static { position: static; }
 .nav-inner { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-6); padding-top: var(--space-4); padding-bottom: var(--space-4); }
-.nav-name { margin-right: auto; font: 500 20px/1 var(--font-serif); color: var(--ink-100); text-decoration: none; }
+.nav-name { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; font: 500 20px/1 var(--font-serif); color: var(--ink-100); text-decoration: none; }
 .nav-name:hover { color: var(--ink-100); }
 .nav-links { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
 .nav-links a {
