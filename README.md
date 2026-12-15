@@ -36,8 +36,6 @@ Each image slot shows a dashed placeholder until its file exists. Drop a `.webp`
 |---|---|---|
 | `hero-photo.webp` | Home, headshot (circle) | 520 × 520 |
 | `case-c-site.webp` | Home, Prepbytes card | 1600 × 700 |
-| `proj-counsellor.webp` | Home, AI College Counsellor | 1200 × 600 |
-| `proj-tutor.webp` | Home, AI Exam-Prep Tutor | 1200 × 600 |
 | `case-e-ui.webp` | Reviews case study | 1600 × 800 |
 | `app-screen-1.webp` | Study Abroad case study, phone 1 | 540 × 1140 |
 | `app-screen-2.webp` | Study Abroad case study, phone 2 | 540 × 1140 |
