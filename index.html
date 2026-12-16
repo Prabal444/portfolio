@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="./css/components.css">
 <link rel="stylesheet" href="./css/site.css">
 <script src="./js/site.js" defer></script>
+<script type="module" src="./js/fit.js"></script>
 <!-- Google Analytics 4: replace G-XXXXXXXXXX with your Measurement ID and uncomment.
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
@@ -54,6 +55,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">AI projects</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#fit">Fit check</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
@@ -269,6 +271,22 @@
       <p>Designed in Claude Design from my own design system, built with Claude Code, hosted on Vercel and GitHub Pages.</p>
     </article>
   </div>
+</section>
+
+<!-- JD FIT CHECK -->
+<section id="fit" class="wrap section" aria-labelledby="fit-title">
+  <span class="pf-label">For recruiters</span>
+  <h2 class="h1 section-title" id="fit-title">Check my fit for your role</h2>
+  <p class="muted fit-intro">Paste a job description to see how closely my experience matches it. A small AI model runs in your browser, so the JD is never uploaded anywhere.</p>
+  <form id="fit-form" class="fit-form">
+    <label for="jd" class="pf-label">Job description</label>
+    <textarea id="jd" name="jd" rows="8" required placeholder="Paste the job description here"></textarea>
+    <div class="btn-row">
+      <button id="fit-btn" class="pf-btn pf-btn--primary" type="submit">Check my fit</button>
+      <p id="fit-status" class="muted" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+  <div id="fit-result" class="fit-result" tabindex="-1" hidden></div>
 </section>
 
 <!-- SKILLS -->
